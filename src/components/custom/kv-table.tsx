@@ -12,16 +12,10 @@ interface KVTableProps {
 }
 export function KVTable({ data }: KVTableProps) {
   return (
-    <div className="mx-auto w-full">
-      <div className="overflow-hidden">
-        <Table>
-          <TableBody>
-            {Object.entries(data).map(([key, value]) => {
-              return <RowAction key={key} label={key} value={value} />;
-            })}
-          </TableBody>
-        </Table>
-      </div>
+    <div className="w-full space-y-0.5">
+      {Object.entries(data).map(([key, value]) => {
+        return <RowAction key={key} label={key} value={value} />;
+      })}
     </div>
   );
 }
@@ -36,26 +30,26 @@ function RowAction({
   const { copy, isCopied } = useCopyToClipboard();
 
   return (
-    <TableRow
-      className="group text-left *:border-border hover:bg-transparent [&>:not(:last-child)]:border-r"
+    <div
+      className="group grid grid-cols-[140px_1fr] gap-4 py-2 text-left text-sm transition-colors hover:bg-muted/30 px-2 rounded-sm cursor-pointer"
       onClick={(e) => {
         e.stopPropagation();
         copy(value.toString());
       }}
     >
-      <TableCell className="bg-muted/50 py-2 font-mono font-medium">
+      <div className="text-muted-foreground font-medium truncate py-0.5">
         {label}
-      </TableCell>
-      <TableCell className="relative py-2 font-mono">
+      </div>
+      <div className="relative font-mono break-all py-0.5 pr-6 tabular-nums">
         {value}
-        <div className="invisible absolute right-1.5 top-1.5 rounded-sm border border-border bg-background p-0.5 backdrop-blur-sm group-hover:visible">
+        <div className="invisible absolute right-0 top-1/2 -translate-y-1/2 rounded-sm border border-border bg-background p-1 backdrop-blur-sm group-hover:visible shadow-sm">
           {!isCopied ? (
             <Copy className="h-3 w-3" />
           ) : (
             <Check className="h-3 w-3" />
           )}
         </div>
-      </TableCell>
-    </TableRow>
+      </div>
+    </div>
   );
 }
